@@ -1,0 +1,14 @@
+{
+  "id": "avanti",
+  "productName": "Avanti Lending",
+  "tagline": "Loan management for Avanti Capital Limited",
+  "brand": {
+    "name": "Avanti Capital Limited",
+    "colors": { "primary": "#0E1A66", "accent": "#1C3AB5", "neutral": "#5B6878" },
+    "logos": {
+      "horizontal": "/brand/avanti-logo.webp",
+      "stacked": "/brand/avanti-logo.webp",
+      "symbol": "/brand/avanti-logo.webp"
+    }
+  }
+}

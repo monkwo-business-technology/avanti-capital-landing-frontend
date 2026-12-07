@@ -1,0 +1,37 @@
+{
+  "name": "avanti-landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Avanti Capital Limited public website (Next.js).",
+  "scripts": {
+    "dev": "node scripts/run-env.mjs local dev -p 3001",
+    "dev:test": "node scripts/run-env.mjs test dev -p 3001",
+    "build": "node scripts/run-env.mjs local build",
+    "build:test": "node scripts/run-env.mjs test build",
+    "start": "node scripts/run-env.mjs local start -p 3001",
+    "start:test": "node scripts/run-env.mjs test start -p 3001",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "ui:refresh": "npm pack ../credibit--web-component --pack-destination vendor && npm install @credigit/web-ui@file:vendor/credigit-web-ui-0.1.0.tgz"
+  },
+  "dependencies": {
+    "@credigit/web-ui": "file:vendor/credigit-web-ui-0.1.0.tgz",
+    "lucide-react": "1.70.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
