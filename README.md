@@ -72,3 +72,13 @@ explains the stated services in plain language. It adds no figures, rates, licen
 - **Photography** — replace the illustrative stock photos with Avanti's own photography (offices, team, real clients with consent). Until then the people shown must not be presented as Avanti staff or customers.
 - **Enquiry form delivery** — the form validates and confirms but sends nothing yet; connect to e-mail / CRM.
 - **Refund policy phone number** — the current policy page shows a truncated number ("+2348"); the site's main number is used instead.
+
+## Push gate
+
+Every push to `origin` goes through `.githooks/pre-push` (enabled by `npm install`, which sets `core.hooksPath`):
+
+- Only the local **`develop`** branch may be pushed, to `origin/develop`, at the checked-out commit. Other branches, tags and deletes are refused.
+- The working tree must be clean, so the gate tests exactly what is pushed.
+- `scripts/push-gate.mjs` then runs, stopping at the first failure: lint → typecheck → `build:test` → start the built site and check every page answers 200.
+
+Run it without pushing: `npm run gate`. See the plan: `node scripts/push-gate.mjs --list`. `PUSH_GATE_DRY_RUN=1` runs only the hook's branch/ref checks and always refuses the push (it exists for testing the hook); never use it, or `--no-verify`, to push.

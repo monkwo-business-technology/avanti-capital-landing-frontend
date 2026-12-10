@@ -1,0 +1,31 @@
+#!/bin/sh
+# Push gate (installed by `npm install` via core.hooksPath=.githooks; see README "Push gate").
+# Only the local develop branch may be pushed, and only after scripts/push-gate.mjs passes
+# (unit + integration tests, migrations, app start). Never bypass with --no-verify.
+# PUSH_GATE_DRY_RUN=1 runs the branch/ref checks only — for testing this hook, not for pushing.
+
+fail() {
+  echo "push-gate: $1" >&2
+  echo "push-gate: push refused." >&2
+  exit 1
+}
+
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null)
+[ "$branch" = "develop" ] || fail "pushes are allowed only from the local develop branch (current: ${branch:-detached HEAD})."
+
+head=$(git rev-parse HEAD)
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "$local_ref" ] || continue
+  [ "$local_ref" = "refs/heads/develop" ] || fail "only refs/heads/develop may be pushed (got '$local_ref'; deletes and tags are refused)."
+  [ "$remote_ref" = "refs/heads/develop" ] || fail "develop may be pushed only to the remote develop branch (got '$remote_ref')."
+  [ "$local_sha" = "$head" ] || fail "the pushed develop ($local_sha) is not the checked-out commit ($head); check out develop at the commit you push."
+done
+
+if [ "$PUSH_GATE_DRY_RUN" = "1" ]; then
+  echo "push-gate: dry run — ref checks passed; gate plan:"
+  node scripts/push-gate.mjs --list
+  echo "push-gate: dry run never pushes." >&2
+  exit 3
+fi
+
+exec node scripts/push-gate.mjs
