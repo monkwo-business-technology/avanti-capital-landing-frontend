@@ -104,7 +104,10 @@ process.on("exit", cleanup);
 for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => (cleanup(), process.exit(130)));
 
 function run(cmd, args, cwd, env = process.env) {
-  const child = spawn(cmd, args, { cwd, env, stdio: "inherit", shell: win, detached: !win });
+  // Windows needs a shell to resolve bare commands like npm (npm.cmd); an absolute executable such as node.exe is
+  // spawned directly, because the shell would split a path containing spaces (e.g. C:\Users\First Last\...).
+  const shell = win && !/[\\/]/.test(cmd);
+  const child = spawn(cmd, args, { cwd, env, stdio: "inherit", shell, detached: !win });
   children.add(child);
   child.on("exit", () => children.delete(child));
   return child;
