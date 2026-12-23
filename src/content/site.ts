@@ -16,6 +16,8 @@ export const company = {
   phone: "+234 812 770 5733",
   phoneHref: "tel:+2348127705733",
   email: "customercare@avanti-capital.com",
+  // Source: Avanti (2026-12-23), general enquiries.
+  infoEmail: "info@avanti-capital.com",
   address: "17, Adefolu Drive, Allen, Ikeja, Lagos State, Nigeria",
   mapHref: "https://www.google.com/maps/search/?api=1&query=17+Adefolu+Drive+Allen+Ikeja+Lagos",
   // TODO(content): the current site shows Facebook, Twitter and YouTube icons but they have no working links.

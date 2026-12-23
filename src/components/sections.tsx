@@ -192,14 +192,15 @@ export function GetStartedCta() {
   );
 }
 
-/** Phone, email and address as action tiles. */
-export function ContactTiles({ columns = 3 }: { columns?: 1 | 3 }) {
+/** Phone, emails and address as action tiles. */
+export function ContactTiles({ columns = 2 }: { columns?: 1 | 2 }) {
   return (
     <ActionBlocks
       columns={columns}
       items={[
         { title: "Call us", description: company.phone, icon: <Phone className="size-6" />, href: company.phoneHref },
-        { title: "Email us", description: company.email, icon: <Mail className="size-6" />, href: `mailto:${company.email}` },
+        { title: "Email customer care", description: company.email, icon: <Mail className="size-6" />, href: `mailto:${company.email}` },
+        { title: "Email general enquiries", description: company.infoEmail, icon: <Mail className="size-6" />, href: `mailto:${company.infoEmail}` },
         { title: "Visit us", description: company.address, icon: <MapPin className="size-6" />, href: company.mapHref },
       ]}
     />
