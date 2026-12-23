@@ -9,7 +9,7 @@ import { company } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: `Get in touch with ${company.name}: call ${company.phone}, email ${company.email} or visit us in Ikeja, Lagos.`,
+  description: `Get in touch with ${company.name}: call ${company.phone}, email ${company.email} or ${company.infoEmail}, or visit us in Ikeja, Lagos.`,
 };
 
 export default function ContactPage() {

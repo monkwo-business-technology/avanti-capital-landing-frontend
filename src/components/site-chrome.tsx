@@ -56,6 +56,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               links: [
                 { label: company.phone, href: company.phoneHref },
                 { label: company.email, href: `mailto:${company.email}` },
+                { label: company.infoEmail, href: `mailto:${company.infoEmail}` },
                 { label: "17, Adefolu Drive, Allen, Ikeja, Lagos", href: company.mapHref },
               ],
             },
